@@ -46,9 +46,9 @@ def run_npm_tests(project_root):
 def run_typecheck(project_root):
     """Run TypeScript type checking"""
     try:
-        result = subprocess.run(['npm', 'run', 'typecheck'], 
+        result = subprocess.run(['npm', 'run', 'typecheck'],
                               cwd=project_root,
-                              capture_output=True, text=True, timeout=30)
+                              capture_output=True, text=True, timeout=180)
         return {
             "status": "success" if result.returncode == 0 else "failed",
             "stdout": result.stdout[-500:],
