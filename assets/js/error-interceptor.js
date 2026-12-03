@@ -66,6 +66,6 @@
     window.clearStoredJsErrors = function () {
         localStorage.removeItem(ERROR_STORAGE_KEY);
     };
-    console.log('JavaScript error interceptor initialized');
+    // console.log('JavaScript error interceptor initialized');
 })();
 //# sourceMappingURL=error-interceptor.js.map
