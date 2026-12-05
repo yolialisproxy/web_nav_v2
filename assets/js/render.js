@@ -1044,7 +1044,7 @@ function renderSidebar(s) {
         }
     }
     catch (e) {
-        // // // // // console.log('[Render] renderSidebar error:', e.message);
+        // // // // // // console.log('[Render] renderSidebar error:', e.message);
     }
 }
 /**
@@ -1105,7 +1105,7 @@ function renderView(s) {
         }
     }
     catch (e) {
-        // // // // // console.log('[Render] renderView error:', e.message);
+        // // // // // // console.log('[Render] renderView error:', e.message);
     }
 }
 //# sourceMappingURL=render.js.map
