@@ -53,7 +53,7 @@ function initThemeToggle() {
     });
 }
 async function init() {
-    // // // // // console.log('[App] init started');
+    // // // // // // console.log('[App] init started');
     // 暴露全局函数
     window.renderSites = renderSites;
     // 骨架屏已经在HTML中默认显示,无需额外设置
@@ -65,7 +65,7 @@ async function init() {
     try {
         await window.dataManager.load();
         dataLoaded = true;
-        // // // // // console.log('[App] window.dataManager.load succeeded, raw length: ', window.dataManager.raw.length);
+        // // // // // // console.log('[App] window.dataManager.load succeeded, raw length: ', window.dataManager.raw.length);
     }
     catch (e) {
         console.error('[App] 数据加载失败:', e);
@@ -73,12 +73,12 @@ async function init() {
         try {
             const cached = window.dataManager._loadCache();
             if (cached && cached.length > 0) {
-                // // // // // // // // console.log('[App] 从缓存恢复数据:', cached.length, '条');
+                // // // // // // // // // console.log('[App] 从缓存恢复数据:', cached.length, '条');
                 window.dataManager.raw = cached;
                 window.dataManager._buildIndexes();
                 window.dataManager.isLoaded = true;
                 dataLoaded = true;
-                // // // // // console.log('[App] window.dataManager.load from cache succeeded, raw length: ', window.dataManager.raw.length);
+                // // // // // // console.log('[App] window.dataManager.load from cache succeeded, raw length: ', window.dataManager.raw.length);
             }
         }
         catch (cacheErr) {
@@ -94,12 +94,12 @@ async function init() {
 // 将 window.dataManager.raw 同步入 state.sites,确保数据源唯一
 // 使用 state.set 触发订阅者重渲染,保持 UI 与数据一致
 if (window.dataManager.raw && window.dataManager.raw.length > 0) {
-    // // // // // console.log('[App] window.dataManager.raw length: ', window.dataManager.raw.length);
+    // // // // // // console.log('[App] window.dataManager.raw length: ', window.dataManager.raw.length);
     try {
-        // // // // // console.log('[App] Setting state.sites with length: ', window.dataManager.raw.length);
+        // // // // // // console.log('[App] Setting state.sites with length: ', window.dataManager.raw.length);
         state.set('sites', window.dataManager.raw);
-        // // // // // console.log('[App] state.sites set, length: ', state.get('sites').length);
-        // // // // // console.log('[App] state.sites set successfully');
+        // // // // // // console.log('[App] state.sites set, length: ', state.get('sites').length);
+        // // // // // // console.log('[App] state.sites set successfully');
     }
     catch (_e) {
         console.warn('[App] state.sites set失败', _e);
@@ -511,7 +511,7 @@ if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
         navigator.serviceWorker.register('/sw.js')
             .then(function (reg) {
-            // // // // // // console.log('[PWA] ServiceWorker 注册成功: scope=' + reg.scope);
+            // // // // // // // console.log('[PWA] ServiceWorker 注册成功: scope=' + reg.scope);
         })
             .catch(function (err) {
             // console.warn('[PWA] ServiceWorker 注册失败:', err);
