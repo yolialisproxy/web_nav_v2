@@ -240,7 +240,7 @@ class State {
                 if (key.startsWith('nav_'))
                     await this._cacheBackend.removeItem(key);
             }
-            // // // // // // // // console.log('[State] 缓存已清空');
+            // // // // // // // // // console.log('[State] 缓存已清空');
         }
         catch (e) {
             console.warn('[State] 清空缓存失败', e);
