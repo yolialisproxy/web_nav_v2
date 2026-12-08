@@ -150,7 +150,7 @@ class SearchEngine {
             this._siteScores.set(id, this._computeBaseScore(name, desc, url, tagKeys));
         });
         const elapsed = performance.now() - startTime;
-        // // // // // // // // // // // console.log(`[SearchEngine] 索引构建完成: ${allSites.length}站点, 耗时 ${elapsed.toFixed(0)}ms`);
+        // // // // // // // // // // // // console.log(`[SearchEngine] 索引构建完成: ${allSites.length}站点, 耗时 ${elapsed.toFixed(0)}ms`);
     }
     _computeBaseScore(name, desc, url, tags) {
         var score = 0;
@@ -241,7 +241,7 @@ class SearchEngine {
         // 3. 排序并返回前50条
         results.sort((a, b) => b._score - a._score);
         const elapsed = performance.now() - startTime;
-        // // // // // // // // // // // console.log(`[SearchEngine] 搜索"${query}": ${results.length}结果, 耗时 ${elapsed.toFixed(1)}ms`);
+        // // // // // // // // // // // // console.log(`[SearchEngine] 搜索"${query}": ${results.length}结果, 耗时 ${elapsed.toFixed(1)}ms`);
         return results.slice(0, 50).map((_a) => {
             var { _score } = _a, site = __rest(_a, ["_score"]);
             return (Object.assign(Object.assign({}, site), { _query: text }));

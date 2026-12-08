@@ -65,7 +65,7 @@ class DataManager {
             const oldCacheKey = 'webnav_sites_cache_v2';
             if (localStorage.getItem(oldCacheKey)) {
                 localStorage.removeItem(oldCacheKey);
-                // // // // // // // // console.log('[DataManager] 已清理旧版本缓存');
+                // // // // // // // // // console.log('[DataManager] 已清理旧版本缓存');
             }
         }
         catch (e) { }
@@ -182,7 +182,7 @@ class DataManager {
         // 按热度排序标签云
         const sortedTags = [...this.tagCloud.values()].sort((a, b) => b.count - a.count);
         this.tagIndexSorted = sortedTags;
-        // // // // // // // // // // // console.log(`[DataManager] 索引构建完成: ${this.sites.size} 站点, ${Object.keys(this.categories).length} 分类, ${this.tagCloud.size} 标签`);
+        // // // // // // // // // // // // console.log(`[DataManager] 索引构建完成: ${this.sites.size} 站点, ${Object.keys(this.categories).length} 分类, ${this.tagCloud.size} 标签`);
     }
     _addToCategoryIndex(site) {
         const parts = site.category.split('/').filter(Boolean);
